@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Atlas LED</title>
+<meta name="claude:search" content="Eine LED-Wand für Atlas: Records leuchten als Punktmatrix wie auf einer Abfahrtstafel, auch Tabs, Suche, Knöpfe und Einstellungen bestehen aus LEDs. Sechs Zähler schalten zwischen Listen um, jeder geöffnete Record bekommt einen eigenen Tab wie im Browser. Records lassen sich anlegen, bearbeiten, kommentieren, verknüpfen und archivieren. Eine Outline zeigt rechts die Überschriften. Jede Liste gibt es auch als Tabelle wie in einem Spreadsheet, mit Zellen zum Bearbeiten, Sortieren und Kopieren. Repositories aus Atlas lassen sich durchblättern und durchsuchen, dazu Agenten, ihre Abläufe und Freigaben. Unten liegen Suche, Knöpfe und eine Konsole mit Befehlen, die auch jeden Punkt des Atlas-Menüs kennt. Als Vollbild blättert die Wand von selbst. Auch: LED viewer, dot matrix board, departure board, Anzeigetafel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<!-- Alles Sichtbare zeichnen die vier Canvas-Felder. Darüber liegen unsichtbar die echten Bedienelemente. -->
+<h1 class="vorlesen">Atlas LED</h1>
+<nav id="reiter" class="feld" aria-label="Tabs">
+  <canvas id="reiterled" aria-hidden="true"></canvas>
+  <div id="reiterroll"><div id="reiterlose"></div></div>
+  <div id="reiterfest"></div>
+</nav>
+<main id="wand" class="feld">
+  <canvas id="led" aria-hidden="true"></canvas>
+  <div id="roll" class="roll"><div id="inhalt"></div></div>
+  <nav id="umriss" aria-label="Outline" hidden><div id="umrisskopf"></div><div id="umrissroll"><div id="umrissinhalt"></div></div></nav>
+</main>
+<section id="konsole" class="feld" aria-label="Konsole">
+  <canvas id="kon" aria-hidden="true"></canvas>
+  <div id="konroll" class="roll"><div id="koninhalt"></div></div>
+  <input id="eingabe" type="text" aria-label="Befehl eingeben, hilfe zeigt alle Befehle" autocomplete="off" autocapitalize="off"
+    autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="400">
+</section>
+<footer id="leiste" class="feld">
+  <canvas id="leistenled" aria-hidden="true"></canvas>
+  <form id="suche" role="search">
+    <input id="q" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+      aria-label="Atlas durchsuchen: Wort, Nummer oder AQL">
+  </form>
+  <div id="leistenziele"></div>
+  <span id="teilort"></span>
+</footer>
+<p id="melder" class="vorlesen" role="status"></p>
+
+<script src="ledfont.js"></script>
+<script src="led.js"></script>
+<script src="reiter.js"></script>
+<script src="leiste.js"></script>
+<script src="gliederung.js"></script>
+<script src="formular.js"></script>
+<script src="schreiben.js"></script>
+<script src="code.js"></script>
+<script src="agenten.js"></script>
+<script src="tabelle.js"></script>
+<script src="strahl.js"></script>
+<script src="menue.js"></script>
+<script src="konsole.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

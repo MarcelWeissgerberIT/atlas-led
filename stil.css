@@ -1,0 +1,41 @@
+/* Nur Anordnung: Alles Sichtbare zeichnet led.js als LEDs. Die echten Knöpfe und Eingaben sind durchsichtig. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #000; display: flex; flex-direction: column; gap: 4px; font: 16px/1.3 ui-monospace, Menlo, monospace; }
+[hidden] { display: none !important; }
+
+.feld { position: relative; overflow: hidden; background: #050608; }
+.feld > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#reiter { flex: none; margin-bottom: -4px; }       /* schließt ohne Fuge an die Wand an */
+#reiterroll { position: absolute; top: 0; bottom: 0; overflow: auto hidden; scrollbar-width: none; overscroll-behavior: contain; }
+#reiterroll::-webkit-scrollbar { display: none; }
+#reiterlose { position: relative; height: 100%; }
+#reiterfest { position: absolute; inset: 0; pointer-events: none; }
+#reiterfest .ziel { pointer-events: auto; }
+#leiste { flex: none; min-height: 40px; }
+#wand { flex: 1 1 0; min-height: 0; }
+#konsole { flex: none; height: 120px; cursor: text; }       /* die Höhe setzt konsole.js */
+.roll { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; }
+.roll::-webkit-scrollbar { display: none; }
+.roll > div { position: relative; }
+#inhalt { display: flow-root; }
+.fest { position: sticky; top: 0; z-index: 2; }       /* Kopfzeile der Tabelle */
+
+#umriss { position: absolute; top: 0; bottom: 0; }    /* liegt über dem Text, gezeichnet wird auf die Wand */
+#umrisskopf { position: absolute; inset: 0 0 auto; }
+#umrissroll { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden auto; scrollbar-width: none; }
+#umrissroll::-webkit-scrollbar { display: none; }
+#umrissinhalt { position: relative; }
+
+.ziel, #q, #eingabe { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: transparent; outline: 0; }
+.ziel { overflow: hidden; font-size: 1px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.schreibfeld { position: absolute; z-index: 1; margin: 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; opacity: 0; pointer-events: none; font: 16px/1 ui-monospace, Menlo, monospace; white-space: pre; }
+.schreibflaeche { position: absolute; cursor: text; }
+#suche { position: absolute; margin: 0; }
+#q { inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text; }
+#eingabe { left: 0; bottom: 0; width: 100%; height: 30px; opacity: 0; pointer-events: none; }
+#teilort { position: absolute; right: 8px; bottom: 0; width: 1px; height: 1px; }
+.vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
+
+body.voll:not(.wach), body.voll:not(.wach) * { cursor: none; }
