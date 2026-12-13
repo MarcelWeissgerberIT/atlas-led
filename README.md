@@ -13,7 +13,7 @@ Im Quelltext stehen keine Inhalte aus Atlas. Die Roadmap auf dem Bild ist ausged
 
 Die Seite hat keinen Build und keine Pakete. Sie fragt Atlas über den Connector dessen, der sie ansieht, und das geht nur als Artifact auf claude.ai. Du brauchst also ein Konto bei Atlas und in claude.ai einen Connector, der genau `Atlas` heißt. Bitte dann Claude Code im geklonten Ordner:
 
-> Veröffentliche diese Seite als Artifact. Gib ihr die Fähigkeit `ui` und für den Connector `Atlas` die Werkzeuge, die in der README stehen. `skill/`, `werkzeug/`, `README.md` und die Bilder gehören nicht dazu.
+> Veröffentliche diese Seite als Artifact. Gib ihr die Fähigkeit `ui` und für den Connector `Atlas` die Werkzeuge, die in der README stehen. `skill/`, `werkzeug/`, `README.md`, `LICENSE` und die Bilder gehören nicht dazu.
 
 <details>
 <summary>Die Werkzeuge des Connectors</summary>
@@ -105,9 +105,11 @@ python3 skill/atlas-led-screen/scripts/led_render.py text.md -o text-led.png --t
 
 Farben, Breite, Laufschrift und pixelgenaue Ausgabe für echte LED-Panels beschreibt [SKILL.md](skill/atlas-led-screen/SKILL.md).
 
-## Schrift
+## Lizenz
 
-Beide Teile benutzen dieselbe Pixelschrift, erzeugt aus DejaVu Sans Mono. Lizenz: [LICENSE-DejaVu.txt](LICENSE-DejaVu.txt). Neu bauen:
+Viewer und Skill stehen unter der [MIT-Lizenz](LICENSE). Ausgenommen ist die Pixelschrift in `ledfont.js` und `ledfont.json.gz`: Sie ist aus DejaVu Sans Mono erzeugt, dafür gilt [LICENSE-DejaVu.txt](LICENSE-DejaVu.txt).
+
+Die Schrift neu bauen:
 
 ```bash
 python3 werkzeug/schrift_bauen.py skill/atlas-led-screen/assets/ledfont.json.gz ledfont.js
